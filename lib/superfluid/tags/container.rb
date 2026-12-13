@@ -6,7 +6,7 @@ module Superfluid
   module Tags
     # A container of tag dependencies.
     module Container
-      extend Containable[register: Register]
+      extend Containable[register: Containable::Registers::Overrider]
 
       register :template, Template
     end

@@ -9,7 +9,7 @@ module Superfluid
   module Filters
     # A container of filter dependencies.
     module Container
-      extend Containable[register: Register]
+      extend Containable[register: Containable::Registers::Overrider]
 
       using Refinements::String
 
