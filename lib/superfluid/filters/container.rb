@@ -17,11 +17,11 @@ module Superfluid
       register(:parse_json) { |value| JSON.parse value }
 
       register :pluralize do |value, count = 0, suffix = "s", replace = /$/|
-        "#{count} #{value.pluralize suffix, count, replace:}"
+        "#{count} #{value.pluralize count, suffix:, replace:}"
       end
 
       register :singularize do |value, count = 0, suffix = "s", replace = Core::EMPTY_STRING|
-        "#{count} #{value.singularize suffix, count, replace:}"
+        "#{count} #{value.singularize count, suffix:, replace:}"
       end
 
       register :trim_end do |value, maximum, trailer = "..."|
