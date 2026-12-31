@@ -13,7 +13,18 @@ module Superfluid
 
       using Refinements::String
 
-      register(:jsonify) { |value| JSON.generate value }
+      register :jsonify do |value|
+        content = JSON.generate value
+
+        content.gsub! "<", '\u003c'
+        content.gsub! ">", '\u003e'
+        content.gsub! "&", '\u0026'
+        content.gsub! "\u2028", '\u2028'
+        content.gsub! "\u2029", '\u2029'
+
+        content
+      end
+
       register(:parse_json) { |value| JSON.parse value }
 
       register :pluralize do |value, count = 0, suffix = "s", replace = /$/|
