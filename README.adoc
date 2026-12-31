@@ -149,7 +149,7 @@ These are the file systems used to obtain templates for use within your custom t
 
 ==== Memory
 
-Provided by this gem. Use to access templates via an in memory file system. This is enabled for you be default when using `Superfluid.new` and works in conjunction with the `template` tag which is also provided by this gem (see below for details). Again, this system is provided for you but you can be explicit if desired:
+Provided by this gem. Use to access templates via an in memory file system. This is enabled for you by default when using `Superfluid.new` and works in conjunction with the `template` tag which is also provided by this gem (see below for details). Again, this system is provided for you but you can be explicit if desired:
 
 [source,ruby]
 ----
