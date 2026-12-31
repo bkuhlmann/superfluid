@@ -12,7 +12,7 @@ module Superfluid
       def append target, suffix
         case target
           when Array then target.dup.append suffix
-          when String then "#{target}#{suffix}"
+          when Numeric, String then "#{target}#{suffix}"
           else fail Liquid::ArgumentError, "Unsupported type: #{target.class}."
         end
       end
@@ -20,7 +20,7 @@ module Superfluid
       def prepend target, prefix
         case target
           when Array then target.dup.prepend prefix
-          when String then "#{prefix}#{target}"
+          when Numeric, String then "#{prefix}#{target}"
           else fail Liquid::ArgumentError, "Unsupported type: #{target.class}."
         end
       end
